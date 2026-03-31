@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { ArrowLeft, UploadCloud, CheckCircle2, XCircle, BrainCircuit } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 export default function VerifyTaskPage() {
   const params = useParams();
@@ -65,9 +66,20 @@ export default function VerifyTaskPage() {
     <div className="min-h-screen bg-neutral-950 text-neutral-200 font-sans p-6 md:p-12 flex flex-col items-center">
       <div className="w-full max-w-2xl space-y-8">
         
-        <button onClick={() => router.back()} className="flex items-center text-neutral-400 hover:text-white transition-colors">
-          <ArrowLeft className="w-4 h-4 mr-2" /> Назад к задаче
-        </button>
+        {/* Шапка с логотипом и кнопкой назад */}
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <Image src="/logo.png" alt="Logo" width={36} height={36} className="rounded-xl" />
+            <span className="text-sm font-semibold text-white">Sun Proactive</span>
+          </div>
+          <Link 
+            href={`/volunteer/tasks/${taskId}`} 
+            className="inline-flex items-center gap-2 text-sm text-neutral-400 hover:text-white border border-neutral-800 hover:border-neutral-600 px-4 py-2 rounded-full transition-all"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Назад к задаче
+          </Link>
+        </div>
 
         <div className="bg-neutral-900 border border-neutral-800 rounded-3xl p-8 shadow-2xl">
           <h1 className="text-2xl font-bold text-white mb-2 flex items-center gap-2">

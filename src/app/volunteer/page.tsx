@@ -3,22 +3,49 @@
 import { useState, useEffect } from 'react';
 import { User, Target, Brain, ArrowRight, Lightbulb } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { supabase } from '@/lib/supabase';
 import LogoutButton from '@/components/LogoutButton';
 
 export default function VolunteerDashboard() {
   const [profile, setProfile] = useState({ name: '', bio: '', hard_skills: '', soft_skills: '' });
   const [loading, setLoading] = useState(false);
+  const [fetching, setFetching] = useState(true);
   const [saved, setSaved] = useState(false);
   const [tasks, setTasks] = useState<any[]>([]);
+  const [userId, setUserId] = useState<string | null>(null);
 
   useEffect(() => {
-    // Load existing tasks
-    const fetchTasks = async () => {
+    async function loadData() {
+      // 1. Get current user
+      const { data: { user } } = await supabase.auth.getUser();
+      if (user) {
+        setUserId(user.id);
+        
+        // 2. Fetch existing volunteer profile
+        const { data: vProfile } = await supabase
+          .from('volunteers')
+          .select('*')
+          .eq('id', user.id)
+          .single();
+          
+        if (vProfile) {
+          setProfile({
+            name: vProfile.name || '',
+            bio: vProfile.bio || '',
+            hard_skills: (vProfile.hard_skills || []).join(', '),
+            soft_skills: (vProfile.soft_skills || []).join(', ')
+          });
+        }
+      }
+      setFetching(false);
+
+      // 3. Load tasks
       const { data } = await supabase.from('tasks').select('*').eq('status', 'open').order('created_at', { ascending: false });
       if (data) setTasks(data);
-    };
-    fetchTasks();
+    }
+    
+    loadData();
   }, []);
 
   const handleSaveProfile = async (e: React.FormEvent) => {
@@ -27,6 +54,7 @@ export default function VolunteerDashboard() {
     setSaved(false);
 
     const dataToSend = {
+      id: userId, // CRITICAL: Link record to the current user
       name: profile.name,
       bio: profile.bio,
       hard_skills: profile.hard_skills.split(',').map(s => s.trim()).filter(Boolean),
@@ -42,8 +70,9 @@ export default function VolunteerDashboard() {
       if (res.ok) {
         setSaved(true);
         const data = await res.json();
-        // optionally store volunteer ID in local storage to pretend they are logged in
-        localStorage.setItem('volunteer_id', data.volunteer.id);
+        if (data.volunteer?.id) {
+          localStorage.setItem('volunteer_id', data.volunteer.id);
+        }
       }
     } catch (e) {
       console.error(e);
@@ -58,9 +87,7 @@ export default function VolunteerDashboard() {
         {/* Header */}
         <header className="flex items-center justify-between border-b border-neutral-800 pb-6">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-orange-500 flex items-center justify-center">
-              <User className="text-white w-5 h-5" />
-            </div>
+            <Image src="/logo.png" alt="Logo" width={40} height={40} className="rounded-xl" />
             <div>
               <h1 className="text-2xl font-bold text-white tracking-tight">Кабинет Волонтёра</h1>
               <p className="text-sm text-neutral-400">Sun Proactive</p>

@@ -5,6 +5,7 @@ import { useParams, useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 import { ArrowLeft, Send, Sparkles, MapPin, Calendar, Camera } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 export default function VolunteerTaskDetail() {
   const params = useParams();
@@ -55,9 +56,17 @@ export default function VolunteerTaskDetail() {
   return (
     <div className="min-h-screen bg-neutral-950 text-neutral-200 font-sans p-6 md:p-12">
       <div className="max-w-5xl mx-auto space-y-8">
-        <button onClick={() => router.back()} className="flex items-center text-neutral-400 hover:text-white transition-colors">
-          <ArrowLeft className="w-4 h-4 mr-2" /> Назад к списку
-        </button>
+        {/* Шапка с логотипом и кнопкой назад */}
+        <div className="flex items-center justify-between mb-6">
+          <div className="flex items-center gap-3">
+            <Image src="/logo.png" alt="Logo" width={36} height={36} className="rounded-xl" />
+            <span className="text-sm font-semibold text-white">Sun Proactive</span>
+          </div>
+          <Link href="/volunteer" className="inline-flex items-center gap-2 text-sm text-neutral-400 hover:text-white border border-neutral-800 hover:border-neutral-600 px-4 py-2 rounded-full transition-all">
+            <ArrowLeft className="w-4 h-4" />
+            Назад к задачам
+          </Link>
+        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Task Info */}

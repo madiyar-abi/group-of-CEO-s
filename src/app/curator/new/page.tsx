@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Sparkles, Loader2, CheckCircle2, AlertCircle } from "lucide-react";
+import { Sparkles, Loader2, CheckCircle2, AlertCircle, ArrowLeft } from "lucide-react";
 import { supabase } from "@/lib/supabase";
+import Link from "next/link";
+import Image from "next/image";
 
 export default function CuratorNewTask() {
   const [text, setText] = useState("");
@@ -52,6 +54,18 @@ export default function CuratorNewTask() {
       </div>
 
       <div className="w-full max-w-2xl mx-auto">
+        {/* Шапка с логотипом и кнопкой назад */}
+        <div className="flex items-center justify-between mb-8">
+          <div className="flex items-center gap-3">
+            <Image src="/logo.png" alt="Logo" width={36} height={36} className="rounded-xl" />
+            <span className="text-sm font-semibold text-white">Sun Proactive</span>
+          </div>
+          <Link href="/curator" className="inline-flex items-center gap-2 text-sm text-neutral-400 hover:text-white border border-neutral-800 hover:border-neutral-600 px-4 py-2 rounded-full transition-all">
+            <ArrowLeft className="w-4 h-4" />
+            Назад в дашборд
+          </Link>
+        </div>
+
         {/* Заголовок */}
         <div className="mb-8 text-center sm:text-left animate-in fade-in slide-in-from-bottom-4 duration-700">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-indigo-400 text-sm font-medium mb-4 backdrop-blur-md">

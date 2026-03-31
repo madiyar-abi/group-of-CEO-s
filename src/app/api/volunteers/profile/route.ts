@@ -29,7 +29,7 @@ export async function POST(req: Request) {
     }
 
     const volunteerData = {
-      ...(id ? { id } : {}), // Update if ID exists
+      id, // If provided, ensures we use/update specific record
       name,
       bio,
       hard_skills: hard_skills || [],
@@ -37,19 +37,18 @@ export async function POST(req: Request) {
       embedding
     };
 
-    let result;
-    if (id) {
-       result = await supabase.from('volunteers').update(volunteerData).eq('id', id).select();
-    } else {
-       result = await supabase.from('volunteers').insert([volunteerData]).select();
+    // UPSERT: Insert if not exists, Update if ID matches
+    const { data: vData, error } = await supabase
+      .from('volunteers')
+      .upsert(volunteerData, { onConflict: 'id' })
+      .select();
+
+    if (error) {
+       console.error('Supabase error:', error);
+       return NextResponse.json({ error: 'DB Error', details: error.message }, { status: 500 });
     }
 
-    if (result.error) {
-       console.error('Supabase error:', result.error);
-       return NextResponse.json({ error: 'DB Error', details: result.error.message }, { status: 500 });
-    }
-
-    return NextResponse.json({ success: true, volunteer: result.data[0] });
+    return NextResponse.json({ success: true, volunteer: vData[0] });
 
   } catch (err: any) {
     console.error('API Error:', err);

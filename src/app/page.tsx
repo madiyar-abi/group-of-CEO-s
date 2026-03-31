@@ -1,6 +1,7 @@
 "use client";
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowRight, Brain, HeartHandshake, Zap } from 'lucide-react';
 
 export default function Home() {
@@ -20,6 +21,9 @@ export default function Home() {
       </div>
 
       <div className="max-w-3xl text-center space-y-8 z-10 w-full">
+        <div className="flex items-center justify-center gap-4 mb-2">
+          <Image src="/logo.png" alt="Sun Proactive Logo" width={72} height={72} className="rounded-2xl" />
+        </div>
         <h1 className="text-5xl md:text-7xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-red-500 to-purple-600 tracking-tight">
           Sun Proactive
         </h1>

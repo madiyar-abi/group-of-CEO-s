@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 import { ArrowLeft, Loader2, PlayCircle, HeartHandshake } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 export default function LoginPage() {
   const searchParams = useSearchParams();
@@ -79,6 +80,11 @@ export default function LoginPage() {
       <div className="absolute bottom-0 left-1/4 w-[600px] h-[600px] bg-purple-500/10 rounded-full blur-[100px] -z-10 pointer-events-none"></div>
 
       <div className="w-full max-w-md z-10">
+        <div className="flex items-center gap-3 mb-6">
+          <Image src="/logo.png" alt="Logo" width={44} height={44} className="rounded-xl" />
+          <span className="text-lg font-bold text-white">Sun Proactive</span>
+        </div>
+
         <Link href="/" className="inline-flex items-center text-sm font-medium text-neutral-500 hover:text-white mb-8 transition-colors group">
           <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
           На главную

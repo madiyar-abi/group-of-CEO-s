@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { supabase } from '@/lib/supabase';
 import { Plus, LayoutDashboard, BrainCog, Activity } from 'lucide-react';
 import LogoutButton from '@/components/LogoutButton';
@@ -43,9 +44,7 @@ export default function CuratorDashboard() {
         
         <header className="flex items-center justify-between border-b border-neutral-800 pb-6">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-blue-500 flex items-center justify-center">
-              <LayoutDashboard className="text-white w-5 h-5" />
-            </div>
+            <Image src="/logo.png" alt="Logo" width={40} height={40} className="rounded-xl" />
             <div>
               <h1 className="text-2xl font-bold text-white tracking-tight">Дашборд Куратора</h1>
               <p className="text-sm text-neutral-400">Управление социальными проектами</p>
